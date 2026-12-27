@@ -46,7 +46,15 @@ export interface User extends SeedDoc {
 
 export interface Order extends SeedDoc {
   user: { _id: string; name: string; email: string };
-  items: { product: string; name: string; image: string; price: number; size: Size; color: ProductColor; quantity: number }[];
+  items: {
+    product: string;
+    name: string;
+    image: string;
+    price: number;
+    size: Size;
+    color: ProductColor;
+    quantity: number;
+  }[];
   shippingAddress: { fullName: string; address: string; city: string; postalCode: string; phone: string };
   itemsPrice: number;
   shippingPrice: number;

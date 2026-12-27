@@ -1,4 +1,3 @@
-
 import { FREE_SHIPPING_THRESHOLD, ORDER_STATUSES, SHIPPING_FEE, type OrderStatus, type Size } from '../constants';
 import { Cart, Order, Product, type IOrderItem, type OrderDocument } from '../models';
 import type { IShippingAddress } from '../models/Order';
@@ -58,7 +57,8 @@ export const orderService = {
     const items: IOrderItem[] = input.items.map((line) => {
       const product = byId.get(line.product);
       if (!product) throw ApiError.notFound('A product in your cart is no longer available');
-      if (!product.sizes.includes(line.size)) throw ApiError.unprocessable(`Size ${line.size} is not available for "${product.name}"`);
+      if (!product.sizes.includes(line.size))
+        throw ApiError.unprocessable(`Size ${line.size} is not available for "${product.name}"`);
       const color = product.colors.find((c) => c.name.toLowerCase() === line.color.name.toLowerCase());
       if (!color) throw ApiError.unprocessable(`Colour ${line.color.name} is not available for "${product.name}"`);
       return {
@@ -74,10 +74,12 @@ export const orderService = {
 
     // Total quantity per product (the same product can appear in several sizes/colours).
     const needed = new Map<string, number>();
-    for (const item of items) needed.set(item.product.toString(), (needed.get(item.product.toString()) ?? 0) + item.quantity);
+    for (const item of items)
+      needed.set(item.product.toString(), (needed.get(item.product.toString()) ?? 0) + item.quantity);
 
     const reserved: { id: string; qty: number }[] = [];
-    const release = () => Promise.all(reserved.map((r) => Product.updateOne({ _id: r.id }, { $inc: { stock: r.qty } })));
+    const release = () =>
+      Promise.all(reserved.map((r) => Product.updateOne({ _id: r.id }, { $inc: { stock: r.qty } })));
 
     for (const [id, qty] of needed) {
       const result = await Product.updateOne({ _id: id, stock: { $gte: qty } }, { $inc: { stock: -qty } });
@@ -85,7 +87,9 @@ export const orderService = {
         await release();
         const product = byId.get(id)!;
         const left = (await Product.findById(id).select('stock').lean())?.stock ?? 0;
-        throw ApiError.conflict(left > 0 ? `Only ${left} left of "${product.name}"` : `"${product.name}" is out of stock`);
+        throw ApiError.conflict(
+          left > 0 ? `Only ${left} left of "${product.name}"` : `"${product.name}" is out of stock`,
+        );
       }
       reserved.push({ id, qty });
     }
@@ -128,7 +132,10 @@ export const orderService = {
     const [items, total, counts] = await Promise.all([
       Order.find(filter).sort({ createdAt: -1 }).skip(page.skip).limit(page.limit),
       Order.countDocuments(filter),
-      Order.aggregate<{ _id: OrderStatus; count: number }>([{ $match: base }, { $group: { _id: '$status', count: { $sum: 1 } } }]),
+      Order.aggregate<{ _id: OrderStatus; count: number }>([
+        { $match: base },
+        { $group: { _id: '$status', count: { $sum: 1 } } },
+      ]),
     ]);
 
     const statusCounts = Object.fromEntries(ORDER_STATUSES.map((s) => [s, 0])) as Record<OrderStatus, number>;
@@ -161,11 +168,11 @@ export const orderService = {
   async cancelMine(id: string, userId: string) {
     const order = await findOrderOrThrow(id);
     if (order.user._id.toString() !== userId) throw ApiError.notFound('Order not found');
-    if (!['pending', 'processing'].includes(order.status)) throw ApiError.badRequest('This order can no longer be cancelled');
+    if (!['pending', 'processing'].includes(order.status))
+      throw ApiError.badRequest('This order can no longer be cancelled');
     await restock(order.items);
     order.status = 'cancelled';
     order.cancelledAt = new Date();
     return order.save();
   },
 };
-

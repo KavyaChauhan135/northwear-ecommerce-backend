@@ -2,7 +2,12 @@ import { Router } from 'express';
 import { categoryController } from '../controllers/category.controller';
 import { adminOnly } from '../middleware/auth.middleware';
 import { validate } from '../middleware/validate.middleware';
-import { createCategoryRules, deleteCategoryRules, getCategoryRules, updateCategoryRules } from '../validations/category.validation';
+import {
+  createCategoryRules,
+  deleteCategoryRules,
+  getCategoryRules,
+  updateCategoryRules,
+} from '../validations/category.validation';
 
 const router = Router();
 

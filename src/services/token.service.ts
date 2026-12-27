@@ -20,7 +20,9 @@ export const tokenService = {
 
   signRefreshToken(user: TokenUser): string {
     const payload: RefreshTokenPayload = { sub: user._id.toString(), tokenVersion: user.tokenVersion ?? 0 };
-    return jwt.sign(payload, env.jwt.refreshSecret, { expiresIn: env.jwt.refreshExpiresIn as SignOptions['expiresIn'] });
+    return jwt.sign(payload, env.jwt.refreshSecret, {
+      expiresIn: env.jwt.refreshExpiresIn as SignOptions['expiresIn'],
+    });
   },
 
   verifyAccessToken(token: string): AccessTokenPayload {
@@ -28,7 +30,9 @@ export const tokenService = {
       return jwt.verify(token, env.jwt.accessSecret) as unknown as AccessTokenPayload;
     } catch (error) {
       throw ApiError.unauthorized(
-        error instanceof jwt.TokenExpiredError ? 'Session expired, please log in again' : 'Invalid token, please log in again',
+        error instanceof jwt.TokenExpiredError
+          ? 'Session expired, please log in again'
+          : 'Invalid token, please log in again',
       );
     }
   },

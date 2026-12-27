@@ -15,4 +15,7 @@ export const paginationQuery = [
 ];
 
 export const httpUrl = (field: string) =>
-  body(field).trim().isURL({ protocols: ['http', 'https'], require_protocol: true }).withMessage('Enter a valid image URL (http/https)');
+  body(field)
+    .trim()
+    .isURL({ protocols: ['http', 'https'], require_protocol: true })
+    .withMessage('Enter a valid image URL (http/https)');

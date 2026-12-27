@@ -3,7 +3,12 @@ import { userController } from '../controllers/user.controller';
 import { adminOnly, protect } from '../middleware/auth.middleware';
 import { validate } from '../middleware/validate.middleware';
 import { mongoIdParam } from '../validations/common.validation';
-import { adminUpdateUserRules, changePasswordRules, listUsersRules, updateProfileRules } from '../validations/user.validation';
+import {
+  adminUpdateUserRules,
+  changePasswordRules,
+  listUsersRules,
+  updateProfileRules,
+} from '../validations/user.validation';
 
 const router = Router();
 

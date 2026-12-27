@@ -3,8 +3,20 @@ import { ROLES } from '../constants';
 import { mongoIdParam, paginationQuery } from './common.validation';
 
 export const updateProfileRules = [
-  body('firstName').optional().isString().trim().notEmpty().withMessage('First name cannot be empty').isLength({ max: 50 }),
-  body('lastName').optional().isString().trim().notEmpty().withMessage('Last name cannot be empty').isLength({ max: 50 }),
+  body('firstName')
+    .optional()
+    .isString()
+    .trim()
+    .notEmpty()
+    .withMessage('First name cannot be empty')
+    .isLength({ max: 50 }),
+  body('lastName')
+    .optional()
+    .isString()
+    .trim()
+    .notEmpty()
+    .withMessage('Last name cannot be empty')
+    .isLength({ max: 50 }),
   body('phone')
     .optional({ values: 'null' })
     .isString()
@@ -15,7 +27,10 @@ export const updateProfileRules = [
 
 export const changePasswordRules = [
   body('currentPassword').isString().notEmpty().withMessage('Current password is required'),
-  body('newPassword').isString().isLength({ min: 6, max: 128 }).withMessage('New password must be at least 6 characters'),
+  body('newPassword')
+    .isString()
+    .isLength({ min: 6, max: 128 })
+    .withMessage('New password must be at least 6 characters'),
 ];
 
 export const listUsersRules = [
@@ -28,5 +43,7 @@ export const adminUpdateUserRules = [
   mongoIdParam(),
   body('role').optional().isIn(ROLES).withMessage('Role must be user or admin'),
   body('isActive').optional().isBoolean().withMessage('isActive must be true or false').toBoolean(),
-  body().custom((value) => value?.role !== undefined || value?.isActive !== undefined).withMessage('Nothing to update'),
+  body()
+    .custom((value) => value?.role !== undefined || value?.isActive !== undefined)
+    .withMessage('Nothing to update'),
 ];

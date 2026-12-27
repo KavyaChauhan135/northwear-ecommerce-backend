@@ -12,7 +12,11 @@ export const wishlistController = {
   },
 
   async remove(req: Request, res: Response) {
-    sendSuccess(res, await wishlistService.remove(req.user!.id, req.params.productId as string), 'Removed from wishlist');
+    sendSuccess(
+      res,
+      await wishlistService.remove(req.user!.id, req.params.productId as string),
+      'Removed from wishlist',
+    );
   },
 
   async clear(req: Request, res: Response) {

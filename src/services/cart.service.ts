@@ -57,10 +57,13 @@ const serialize = async (cart: CartDocument): Promise<CartLine[]> => {
 /** Adds (or merges) a line after validating size, colour and stock against the product. */
 const applyAdd = (cart: CartDocument, product: IProduct & { _id: Types.ObjectId }, input: CartItemInput) => {
   if (!product.sizes.includes(input.size)) {
-    throw ApiError.unprocessable(`Size ${input.size} is not available for this product`, { size: 'Size not available' });
+    throw ApiError.unprocessable(`Size ${input.size} is not available for this product`, {
+      size: 'Size not available',
+    });
   }
   const color = product.colors.find((c) => c.name.toLowerCase() === input.color.name.toLowerCase());
-  if (!color) throw ApiError.unprocessable(`Colour ${input.color.name} is not available`, { color: 'Colour not available' });
+  if (!color)
+    throw ApiError.unprocessable(`Colour ${input.color.name} is not available`, { color: 'Colour not available' });
   if (product.stock < 1) throw ApiError.conflict(`${product.name} is out of stock`);
 
   const max = Math.min(product.stock, MAX_CART_ITEM_QUANTITY);
@@ -68,7 +71,13 @@ const applyAdd = (cart: CartDocument, product: IProduct & { _id: Types.ObjectId 
     (i) => i.product.equals(product._id) && i.size === input.size && i.color.name === color.name,
   );
   if (existing) existing.quantity = Math.min(existing.quantity + input.quantity, max);
-  else cart.items.push({ product: product._id, size: input.size, color: { name: color.name, hex: color.hex }, quantity: Math.min(input.quantity, max) });
+  else
+    cart.items.push({
+      product: product._id,
+      size: input.size,
+      color: { name: color.name, hex: color.hex },
+      quantity: Math.min(input.quantity, max),
+    });
 };
 
 const findLineOrThrow = (cart: CartDocument, itemId: string) => {

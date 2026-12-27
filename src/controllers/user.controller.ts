@@ -32,7 +32,11 @@ export const userController = {
 
   async update(req: Request, res: Response) {
     const { role, isActive } = req.body;
-    sendSuccess(res, await userService.updateByAdmin(req.user!.id, req.params.id as string, { role, isActive }), 'User updated');
+    sendSuccess(
+      res,
+      await userService.updateByAdmin(req.user!.id, req.params.id as string, { role, isActive }),
+      'User updated',
+    );
   },
 
   async remove(req: Request, res: Response) {

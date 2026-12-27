@@ -13,7 +13,11 @@ export const cartController = {
   },
 
   async updateItem(req: Request, res: Response) {
-    sendSuccess(res, await cartService.updateItem(req.user!.id, req.params.itemId as string, req.body.quantity), 'Cart updated');
+    sendSuccess(
+      res,
+      await cartService.updateItem(req.user!.id, req.params.itemId as string, req.body.quantity),
+      'Cart updated',
+    );
   },
 
   async removeItem(req: Request, res: Response) {

@@ -1,5 +1,5 @@
-import type { CorsOptions } from "cors";
-import { env } from "./env";
+import type { CorsOptions } from 'cors';
+import { env } from './env';
 
 export const corsOptions: CorsOptions = {
   origin(origin, callback) {
@@ -8,7 +8,7 @@ export const corsOptions: CorsOptions = {
     return callback(null, false);
   },
   credentials: true,
-  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-  allowedHeaders: ["Content-Type", "Authorization"],
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
   maxAge: 600,
 };

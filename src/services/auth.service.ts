@@ -42,7 +42,8 @@ export const authService = {
     if (!refreshToken) throw ApiError.unauthorized('No session, please log in');
     const payload = tokenService.verifyRefreshToken(refreshToken);
     const user = await User.findById(payload.sub).select('+tokenVersion');
-    if (!user || user.tokenVersion !== payload.tokenVersion) throw ApiError.unauthorized('Session expired, please log in again');
+    if (!user || user.tokenVersion !== payload.tokenVersion)
+      throw ApiError.unauthorized('Session expired, please log in again');
     if (!user.isActive) throw ApiError.forbidden('This account has been deactivated');
     return issueTokens(user);
   },

@@ -14,7 +14,9 @@ const withCounts = async () => {
 };
 
 const findOrThrow = async (idOrSlug: string) => {
-  const category = isObjectId(idOrSlug) ? await Category.findById(idOrSlug) : await Category.findOne({ slug: idOrSlug.toLowerCase() });
+  const category = isObjectId(idOrSlug)
+    ? await Category.findById(idOrSlug)
+    : await Category.findOne({ slug: idOrSlug.toLowerCase() });
   if (!category) throw ApiError.notFound('Category not found');
   return category;
 };

@@ -2,7 +2,12 @@ import { Router } from 'express';
 import { orderController } from '../controllers/order.controller';
 import { adminOnly, protect } from '../middleware/auth.middleware';
 import { validate } from '../middleware/validate.middleware';
-import { createOrderRules, listOrdersRules, orderIdRules, updateOrderStatusRules } from '../validations/order.validation';
+import {
+  createOrderRules,
+  listOrdersRules,
+  orderIdRules,
+  updateOrderStatusRules,
+} from '../validations/order.validation';
 
 const router = Router();
 

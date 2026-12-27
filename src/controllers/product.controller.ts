@@ -2,7 +2,18 @@ import type { Request, Response } from 'express';
 import { productService, type ProductInput, type ProductListQuery } from '../services/product.service';
 import { sendCreated, sendPaginated, sendSuccess } from '../utils/apiResponse';
 
-const FIELDS = ['name', 'description', 'price', 'originalPrice', 'category', 'images', 'sizes', 'colors', 'stock', 'isFeatured'] as const;
+const FIELDS = [
+  'name',
+  'description',
+  'price',
+  'originalPrice',
+  'category',
+  'images',
+  'sizes',
+  'colors',
+  'stock',
+  'isFeatured',
+] as const;
 
 /** Whitelists writable fields (rating, slug, timestamps etc. can't be set by clients). */
 const pickInput = (body: Record<string, unknown>): Partial<ProductInput> =>

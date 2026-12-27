@@ -5,7 +5,10 @@ import { ApiError } from '../utils/ApiError';
 import { buildPagination, getPageParams } from '../utils/pagination';
 import { escapeRegex, isObjectId, slugify } from '../utils/strings';
 
-export type ProductInput = Omit<IProduct, 'slug' | 'rating' | 'numReviews' | 'createdAt' | 'updatedAt' | 'category' | 'originalPrice'> & {
+export type ProductInput = Omit<
+  IProduct,
+  'slug' | 'rating' | 'numReviews' | 'createdAt' | 'updatedAt' | 'category' | 'originalPrice'
+> & {
   category: string;
   /** `null` removes the discount. */
   originalPrice?: number | null;
@@ -35,7 +38,8 @@ const SORTS: Record<ProductSort, Record<string, SortOrder>> = {
 const uniqueSlug = async (name: string, excludeId?: Types.ObjectId): Promise<string> => {
   const base = slugify(name) || 'product';
   let slug = base;
-  for (let i = 2; await Product.exists({ slug, ...(excludeId && { _id: { $ne: excludeId } }) }); i++) slug = `${base}-${i}`;
+  for (let i = 2; await Product.exists({ slug, ...(excludeId && { _id: { $ne: excludeId } }) }); i++)
+    slug = `${base}-${i}`;
   return slug;
 };
 
@@ -94,7 +98,9 @@ export const productService = {
   },
 
   async get(idOrSlug: string) {
-    const product = isObjectId(idOrSlug) ? await Product.findById(idOrSlug) : await Product.findOne({ slug: idOrSlug.toLowerCase() });
+    const product = isObjectId(idOrSlug)
+      ? await Product.findById(idOrSlug)
+      : await Product.findOne({ slug: idOrSlug.toLowerCase() });
     if (!product) throw ApiError.notFound('Product not found');
     return product;
   },

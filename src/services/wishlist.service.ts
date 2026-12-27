@@ -2,7 +2,9 @@ import type { Types } from 'mongoose';
 import { Product, Wishlist, type IProduct, type WishlistDocument } from '../models';
 import { ApiError } from '../utils/ApiError';
 
-type PopulatedProduct = Pick<IProduct, 'name' | 'images' | 'price' | 'originalPrice' | 'category'> & { _id: Types.ObjectId };
+type PopulatedProduct = Pick<IProduct, 'name' | 'images' | 'price' | 'originalPrice' | 'category'> & {
+  _id: Types.ObjectId;
+};
 
 /** Shape returned to the frontend — matches its `WishlistItem` type. */
 const serialize = async (wishlist: WishlistDocument) => {

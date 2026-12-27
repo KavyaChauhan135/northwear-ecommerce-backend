@@ -2,7 +2,12 @@ import { Router } from 'express';
 import { cartController } from '../controllers/cart.controller';
 import { protect } from '../middleware/auth.middleware';
 import { validate } from '../middleware/validate.middleware';
-import { addCartItemRules, mergeCartRules, removeCartItemRules, updateCartItemRules } from '../validations/cart.validation';
+import {
+  addCartItemRules,
+  mergeCartRules,
+  removeCartItemRules,
+  updateCartItemRules,
+} from '../validations/cart.validation';
 
 const router = Router();
 router.use(protect);

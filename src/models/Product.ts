@@ -24,7 +24,13 @@ const productSchema = new Schema<IProduct>(
   {
     name: { type: String, required: [true, 'Product name is required'], trim: true, minlength: 3, maxlength: 120 },
     slug: { type: String, required: true, unique: true, lowercase: true },
-    description: { type: String, required: [true, 'Description is required'], trim: true, minlength: 10, maxlength: 2000 },
+    description: {
+      type: String,
+      required: [true, 'Description is required'],
+      trim: true,
+      minlength: 10,
+      maxlength: 2000,
+    },
     price: { type: Number, required: [true, 'Price is required'], min: [0, 'Price cannot be negative'] },
     originalPrice: {
       type: Number,

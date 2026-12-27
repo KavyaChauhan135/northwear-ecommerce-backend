@@ -10,7 +10,8 @@
     "start": "node dist/server.js",
     "typecheck": "tsc --noEmit",
     "seed": "tsx src/seed/seed.ts",
-    "seed:destroy": "tsx src/seed/seed.ts --destroy"
+    "seed:destroy": "tsx src/seed/seed.ts --destroy",
+    "format": "prettier --write ."
   },
   "engines": {
     "node": ">=20"
@@ -38,6 +39,7 @@
     "@types/morgan": "^1.9.10",
     "@types/node": "^22.20.8",
     "nodemon": "^3.1.14",
+    "prettier": "^3.10.3",
     "tsx": "^4.23.16",
     "typescript": "~5.8"
   }
