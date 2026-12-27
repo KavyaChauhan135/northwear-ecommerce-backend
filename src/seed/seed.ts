@@ -3,6 +3,7 @@
  *
  *   npm run seed            → wipe the collections and insert the seed data
  *   npm run seed:destroy    → only wipe the collections
+ *   npm run seed -- --if-empty → seed only if there are no users yet (used by docker-compose)
  */
 import { connectDB, disconnectDB } from '../config/db';
 import { Cart, Category, Order, Product, User, Wishlist } from '../models';
@@ -38,8 +39,11 @@ const seedDatabase = async () => {
 
 const run = async () => {
   const destroyOnly = process.argv.includes('--destroy');
+  const onlyIfEmpty = process.argv.includes('--if-empty');
   await connectDB();
-  if (destroyOnly) {
+  if (onlyIfEmpty && (await User.exists({}))) {
+    logger.info('Database already has data, seeding skipped.');
+  } else if (destroyOnly) {
     await wipe();
     logger.info('All collections cleared.');
   } else {

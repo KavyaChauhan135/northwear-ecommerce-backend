@@ -1,0 +1,83 @@
+# Runs the whole Northwear project: MongoDB, API and frontend.
+# Expects the two repos side by side:
+#   northwear-backend/   (this folder)
+#   northwear-frontend/
+#
+#   docker compose up   → http://localhost:8080
+name: northwear
+
+# Shared by the API and the seeder, so both always use the MongoDB container
+# and never the MONGO_URI in .env. "mongodb" is the service name below.
+x-mongo-uri: &mongo-uri mongodb://mongodb:27017/northwear
+
+services:
+  mongodb:
+    image: mongo:8
+    volumes:
+      # Named volumes: they outlive the containers. Only `docker compose down -v` deletes them.
+      - mongo-data:/data/db
+      - mongo-config:/data/configdb
+    ports:
+      # For MongoDB Compass or mongosh. 27018 avoids a MongoDB installed on this machine (27017).
+      # There is no password, so keep this bound to 127.0.0.1.
+      - '127.0.0.1:27018:27017'
+    healthcheck:
+      test: ['CMD', 'mongosh', '--quiet', '--eval', "quit(db.adminCommand('ping').ok ? 0 : 1)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+      start_interval: 2s
+    restart: unless-stopped
+
+  # Runs once per `up`, then exits. Loads the demo data only if the database has no users.
+  seed:
+    build:
+      context: .
+      target: build
+    command: ['npm', 'run', 'seed', '--', '--if-empty']
+    env_file: .env
+    environment:
+      MONGO_URI: *mongo-uri
+    depends_on:
+      mongodb:
+        condition: service_healthy
+
+  backend:
+    build: .
+    # JWT secrets, etc. The values under `environment` override this file.
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      CLIENT_URL: http://localhost:8080
+      MONGO_URI: *mongo-uri
+    ports:
+      # Only for calling the API directly (Postman, curl); the site goes through Nginx.
+      - '127.0.0.1:3000:3000'
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      seed:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ['CMD', 'wget', '-qO', '/dev/null', 'http://127.0.0.1:3000/api/health']
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+      start_interval: 2s
+    restart: unless-stopped
+
+  frontend:
+    build: ../northwear-frontend
+    ports:
+      - '127.0.0.1:8080:80'
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  mongo-data:
+  mongo-config:
